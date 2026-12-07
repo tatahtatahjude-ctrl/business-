@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Amazing Mealz brings memorable food, honest ingredients, and good moments to your table.">
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/account.css' %}">
+    <title>{% block title %}Amazing Mealz | Good food, made memorable{% endblock %}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="{% url 'home' %}#top" aria-label="Amazing Mealz home"><span class="brand-mark">✦</span> amazing <strong>mealz</strong></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{% url 'home' %}#top">Home</a>
+        <a href="{% url 'home' %}#shop">Shop</a>
+        <a href="{% url 'home' %}#story">Our story</a>
+        <a href="{% url 'home' %}#journal">Journal</a>
+      </nav>
+      <div class="header-actions">
+        {% if user.is_authenticated %}
+          <a class="account-link" href="{% url 'account' %}">{% if dashboard %}My account{% else %}Account{% endif %}</a>
+        {% else %}
+          <a href="{% url 'login' %}">Log in</a>
+          <a class="account-cta" href="{% url 'register' %}">Sign up</a>
+        {% endif %}
+      </div>
+    </header>
+    {% if messages %}
+      <div class="site-messages" aria-live="polite">
+        {% for message in messages %}
+          <p class="form-message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+    <footer id="contact">
+      <a class="brand" href="{% url 'home' %}#top" aria-label="Amazing Mealz home"><span class="brand-mark">✦</span> amazing <strong>mealz</strong></a>
+      <p>Made for sharing, wherever you are.</p>
+      <div><a href="{% url 'home' %}#shop">Shop</a><a href="{% url 'home' %}#story">About</a><a href="{% url 'home' %}#contact">Contact</a></div>
+      <div class="footer-contact"><a href="tel:675260839">675260839</a><a href="mailto:kesikimariec@gmail.com">kesikimariec@gmail.com</a></div>
+    </footer>
+    <script src="{% static 'js/site.js' %}" defer></script>
+  </body>
+</html>

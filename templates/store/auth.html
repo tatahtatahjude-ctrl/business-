@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{% if register %}Create an account{% else %}Log in{% endif %} | Amazing Mealz{% endblock %}
+
+{% block content %}
+<main class="auth-shell">
+  <section class="auth-intro">
+    <p class="eyebrow">{% if register %}Join the table{% else %}Welcome back{% endif %}</p>
+    <h1>{% if register %}Make every meal<br><em>more memorable.</em>{% else %}Good to see<br><em>you again.</em>{% endif %}</h1>
+    <p>{% if register %}Create your Amazing Mealz account and keep your favorite pantry finds close.{% else %}Log in to manage your orders, saved favorites, and account details.{% endif %}</p>
+    <div class="auth-photo"></div>
+  </section>
+  <section class="auth-card">
+    <div class="auth-card-head">
+      <p class="eyebrow">Amazing Mealz</p>
+      <h2>{% if register %}Create your account{% else %}Log in to your account{% endif %}</h2>
+      <p>{% if register %}It only takes a minute to get started.{% else %}Enter your details below to continue.{% endif %}</p>
+    </div>
+    <form class="auth-form" method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<p class="form-message" role="alert">{{ form.non_field_errors }}</p>{% endif %}
+      {% if register %}
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}{{ form.name }}{% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</label>
+      {% endif %}
+      <label for="{{ form.email.id_for_label }}">{% if register %}{{ form.email.label }}{% else %}{{ form.username.label }}{% endif %}
+        {% if register %}{{ form.email }}{% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        {% else %}{{ form.username }}{% for error in form.username.errors %}<span class="field-error">{{ error }}</span>{% endfor %}{% endif %}
+      </label>
+      <label for="{% if register %}{{ form.password1.id_for_label }}{% else %}{{ form.password.id_for_label }}{% endif %}">Password
+        {% if register %}{{ form.password1 }}{% for error in form.password1.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        {% else %}{{ form.password }}{% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}{% endif %}
+      </label>
+      {% if register %}
+        <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}{{ form.password2 }}{% for error in form.password2.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</label>
+        <label class="check-row">{{ form.accept_terms }} {{ form.accept_terms.label }}{% for error in form.accept_terms.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</label>
+      {% else %}
+        <a class="forgot" href="{% url 'login' %}">Forgot password?</a>
+      {% endif %}
+      <button class="button button-dark submit-button" type="submit">{% if register %}Create account{% else %}Log in{% endif %} <span>↗</span></button>
+    </form>
+    <p class="auth-switch">{% if register %}Already have an account? <a href="{% url 'login' %}">Log in</a>{% else %}New to Amazing Mealz? <a href="{% url 'register' %}">Create an account</a>{% endif %}</p>
+  </section>
+</main>
+{% endblock %}
