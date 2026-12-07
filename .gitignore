@@ -17,6 +17,8 @@ db.sqlite3
 staticfiles/
 .venv/
 .env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*
